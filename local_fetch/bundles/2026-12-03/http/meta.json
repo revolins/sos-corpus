@@ -1,0 +1,14 @@
+{
+ "completed": true,
+ "finished": "2026-12-03T15:33:24+00:00",
+ "requests_by_status": {
+  "200": 14
+ },
+ "requests_total": 14,
+ "robots_agent": null,
+ "run_id": "local-20261203T153318Z",
+ "source": "offline_pages",
+ "started": "2026-12-03T15:33:23+00:00",
+ "today": "2026-12-03",
+ "user_agent": null
+}
