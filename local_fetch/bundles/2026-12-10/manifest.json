@@ -1,0 +1,60 @@
+{
+ "base_tag": "v2026.12.03",
+ "ci_args": [
+  "--enriched",
+  "data/corpus.csv",
+  "--output",
+  "data/rubio_new.csv",
+  "--pending",
+  "data/rubio_pending.csv",
+  "--discovery-state",
+  "data/rubio_discovery_state.json",
+  "--exclusions",
+  "data/rubio_coverage_exclusions.csv",
+  "--offline-urls",
+  "data/rubio_offline_urls.txt",
+  "--supplemental-only"
+ ],
+ "commit": "c54c444387fed006126f0a1119df20e11fd7143a",
+ "corpus_sha256": "b4d9d6d2b9b13054ea823fa4b8d0b3f1253be9fe48d8fe8f3b8bcb71f2c7dec3",
+ "created": "2026-12-10T21:32:27+00:00",
+ "env": {
+  "packages": {
+   "beautifulsoup4": "4.15.0",
+   "charset-normalizer": "3.5.2",
+   "ftfy": "6.3.1",
+   "html5lib": null,
+   "lxml": null,
+   "requests": "2.34.2",
+   "soupsieve": "4.1.1",
+   "wcwidth": "0.9.4"
+  },
+  "python": "3.11"
+ },
+ "extra_args": [
+  "--rate-limit",
+  "5"
+ ],
+ "format": 1,
+ "inputs": {
+  "rubio_coverage_exclusions.csv": "a4c1211bc982f89996222a30eff20d432b0c7b249d84e0d70898e2e30399a749",
+  "rubio_discovery_state.json": "772d2a7db093a74f806eb3e6b1fe4a722b99baeb3e9ae3c33529d0e71ed704a6",
+  "rubio_gt_missing.txt": "f9682cf090bf9d61f5cd2f90a01cc84c85e5931202e142dd1054b1e94d760007",
+  "rubio_held.csv": "01db37b66317927eed1a2f406913be9dbc44c21de101356c8fbbfe793fd74276",
+  "rubio_offline_urls.txt": "1e3eba7b0e3bd8a05c12bf800ee23159cdc096382d8dbeb1b6583bc27ed3efaa",
+  "rubio_pending.csv": "249f64ba96ee1eb4eed0b5264be9ecfa57c8baed5b446e046cca5edebb6304bd",
+  "rubio_supplemental_urls.txt": "8862451be2bb26e757d88096f8219171c74b1eff45415734e29790c11fe5888f"
+ },
+ "mode": "offline",
+ "offline_pages": 54,
+ "outputs": {
+  "rubio_backfill_summary.json": "1af3b64aed9a063ae8df2678ef7e6e98f2fddeef3f7fe9b7dfc052d425883443",
+  "rubio_discovery_state.json": "49c0d6423e16d643da64f503c59508f5ade41a230cd964000f82b83162561dd4",
+  "rubio_listing_snapshot.csv": "376fbafe47d1e657dfec8999d48a5d5426d4a50aab0beca8968d9c09328a6915",
+  "rubio_new.csv": "81a55b7b05b3d7396d82963ed271214e0f26c5fb5c3de8750a60fa8f11d3e14a",
+  "rubio_pending.csv": "249f64ba96ee1eb4eed0b5264be9ecfa57c8baed5b446e046cca5edebb6304bd",
+  "rubio_skipped.csv": "3aa191f79774ce604bc6b8d232c7c950f907e18d7fb482a81690f89c4894f878"
+ },
+ "pythonhashseed": "0",
+ "source": "offline_pages"
+}
