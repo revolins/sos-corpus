@@ -150,6 +150,8 @@ try:
 except ImportError as _e:
     sys.exit(f"ERROR: cannot import corpus_keys — {_e}")
 
+from rubio_turns import is_question_label  # noqa: E402  (stdlib only)
+
 BASE_COLUMNS = [
     'Row Id', 'Secretary', 'Date', 'Title', 'Speech Type',
     'Location', 'URL', 'SOS Text', 'Natural Text', 'Raw Text',
@@ -393,6 +395,8 @@ def normalize_speaker_label(raw_label: str, secretary: str) -> str:
     label = (raw_label or '').strip().upper()
     if not label:
         return ''
+    if is_question_label(label):
+        return '[QUESTION]'  # including misspellings: "ESTION:" is not a person
     if label in _ANONYMOUS_SENTINELS:
         # Canonicalize variant spellings of the same anonymous role (e.g.
         # "A PARTICIPANT" -> "PARTICIPANT") so they dedup as one speaker

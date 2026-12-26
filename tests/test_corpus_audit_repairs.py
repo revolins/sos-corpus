@@ -292,3 +292,9 @@ def test_inline_label_after_swallowed_word_and_foreign_detector():
     leaked = sos + '\n\nPlease welcome the Secretary of State today and thank you all.'
     assert ar.foreign_leak_words(leaked, nat, 'Kerry') >= 10
     assert ar.remove_foreign_sentences(leaked, nat, 'Kerry') == sos
+
+
+def test_misspelled_question_label_is_not_a_person():
+    nat = ('SECRETARY RUBIO: Thank you, guys. Thank you.\n'
+           'ESTION: Thank you.')
+    assert speakers_present(nat, 'Rubio') == 'Rubio; [QUESTION]'

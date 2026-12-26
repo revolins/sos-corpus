@@ -396,6 +396,31 @@ def test_rubio_label_with_parenthetical_is_kept():
     assert text == 'Gracias a todos.' and info['n_rubio_turns'] == 1
 
 
+# ---------------------------------------------------------------------------
+# Misspelled QUESTION labels (state.gov, 2026-12-15 Argentina signing: "ESTION:")
+# ---------------------------------------------------------------------------
+def test_question_typos_resolve():
+    for lbl in ('QUESTION', 'QUESTION:', 'ESTION', 'UESTION', 'QUESTON', 'QUESION',
+                'QUSTION', 'QUESTIOJN', 'QUESIOTN'):
+        assert rt.is_question_label(lbl), lbl
+        assert rt.normalize_label(lbl) == 'QUESTION', lbl
+
+
+def test_question_lookalikes_stay_themselves():
+    for lbl in ('QUESTIONS', 'QUESTIONER', 'SECTION', 'MENTION', 'STATION', 'BASTION',
+                'NATO', 'STAFF', 'Question', 'estion', 'FOREIGN MINISTER QUIRNO', ''):
+        assert not rt.is_question_label(lbl), lbl
+
+
+def test_inline_question_typo_ends_the_rubio_turn():
+    text = ('STAFF: Thanks, everyone. Thanks.\n'
+            'SECRETARY RUBIO: Thank you, guys. Thank you.\n'
+            'ESTION: Thank you.')
+    joined, stats = rt.rubio_text(text)
+    assert joined == 'Thank you, guys. Thank you.'
+    assert stats['labels'] == ['STAFF', 'SECRETARY RUBIO', 'QUESTION']
+
+
 if __name__ == '__main__':
     # Plain runner for environments without pytest.
     tests = [(n, f) for n, f in sorted(globals().items()) if n.startswith('test_') and callable(f)]
