@@ -16,6 +16,7 @@ Failure modes addressed (docs/rubio_coverage_audit.md):
         "COMMISSIONER\\nŠEFČOVIČ\\n:".
   X-06  typo labels ("SECRETARY RUBI:", "SECREATRY RUBIO:") resolved by edit
         distance; "MRS RUBIO" and "SENATOR RUBIO" are explicitly NOT Rubio.
+        Likewise misspellings of QUESTION ("ESTION:", "UESTION:", "QUESTON:").
   X-10  "(In Spanish.)" placeholders standing alone in a Rubio turn are counted as
         untranscribed segments before stage directions are stripped.
   M-05  normalize_label() gives one canonical spelling per speaker for Speakers Present.
@@ -24,6 +25,7 @@ Public API (pure stdlib):
   segment(text)        -> list[Turn(label, is_rubio, text, start, end)]
   rubio_text(text)     -> (joined Rubio text, stats dict)
   is_rubio_label(lbl)  -> bool
+  is_question_label(lbl) -> bool (QUESTION or a misspelling of it)
   normalize_label(lbl) -> canonical label str
 """
 import re
@@ -114,6 +116,8 @@ def normalize_label(label: str) -> str:
         c = c[4:]
     if _resolve_rubio(c):
         return 'SECRETARY RUBIO'
+    if is_question_label(c):
+        return 'QUESTION'
     return c
 
 
@@ -169,6 +173,23 @@ def _resolve_rubio(c: str) -> bool:
 def is_rubio_label(label: str) -> bool:
     """True when `label` (with or without trailing colon) names Secretary Rubio."""
     return normalize_label(label) == 'SECRETARY RUBIO'
+
+
+# Real words within two edits of QUESTION: a heading ("QUESTIONS:") or a role of its own.
+_NOT_QUESTION_TYPOS = frozenset({'QUESTIONS', 'QUESTIONER'})
+
+
+def is_question_label(label: str) -> bool:
+    """True for QUESTION or a one-word uppercase misspelling of it, at most two edits
+    away and at least six letters: state.gov has published "ESTION:" (the Argentina
+    signing of 2026-12-15), "UESTION:", "QUESTON:", "QUSTION:" and "QUESIOTN:". Missing
+    one as an inline label puts a reporter's words in the Secretary's turn."""
+    c = _normalize_chars(label or '').strip().rstrip(':').strip()
+    if c == 'QUESTION':
+        return True
+    return (len(c) >= 6 and c.isalpha() and c == c.upper()
+            and c not in _NOT_QUESTION_TYPOS
+            and _edit_distance(c, 'QUESTION') <= 2)
 
 
 def _is_suspicious(label: str) -> bool:
@@ -331,7 +352,8 @@ def _find_labels(norm: str) -> Tuple[List[_Label], int]:
                     found = (head, i, lead + colon + 1, i)
                 else:
                     multi = len(head.split()) > 1
-                    if multi or head in _INLINE_SINGLE_WORD or is_rubio_label(head):
+                    if (multi or head in _INLINE_SINGLE_WORD or is_rubio_label(head)
+                            or is_question_label(head)):
                         found = (head, i, lead + colon + 1, i)
         elif _is_label_shape(s):
             k = _next_nonblank(lines, i)
@@ -370,7 +392,8 @@ def _find_labels(norm: str) -> Tuple[List[_Label], int]:
                             joined = cand
                             break
                 if (joined is None and len(raw.split()) == 1
-                        and raw not in _INLINE_SINGLE_WORD and ps.split()[-1] in _TITLE_WORDS):
+                        and raw not in _INLINE_SINGLE_WORD and not is_question_label(raw)
+                        and ps.split()[-1] in _TITLE_WORDS):
                     joined = ps + ' ' + raw
                 if joined is not None:
                     raw = joined
